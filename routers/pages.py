@@ -16,7 +16,7 @@ def index(request: Request):
 
 @router.get("/api/history/{train_id}")
 def history(train_id: str, limit: int = 10):
-    raw = open(f"records/{train_id}.log", "rb").read().decode("utf-8", "replace")
+    raw = open(f"data/records/{train_id}.rec", "rb").read().decode("utf-8", "replace")
     blocks = raw.split("\x1b[?2004h")[1:]
     lines = []
     for b in blocks:
